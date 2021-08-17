@@ -1,6 +1,5 @@
-# Metrics
-## Grafana, InfluxDB, Telegraf on CentOS7
-### Step 1 : Influxdb Install from [Official Site](https://docs.influxdata.com/influxdb/v1.7/introduction/installation/?t=Red+Hat+%26amp%3B+CentOS)
+# Grafana, InfluxDB, Telegraf on CentOS7
+## Step 1 : Influxdb Install (from [Official Site](https://docs.influxdata.com/influxdb/v1.7/introduction/installation/?t=Red+Hat+%26amp%3B+CentOS))
  - Add official InfluxDB entry to CentOS Linux Repository
 ````bash
 cat <<EOF | sudo tee /etc/yum.repos.d/influxdb.repo
@@ -16,7 +15,7 @@ EOF
 ````bash
 yum install -y influxdb && chmod +x /usr/lib/influxdb/scripts/influxd-systemd-start.sh && systemctl start influxdb && systemctl enable influxdb
 ````
-### Step 2 : Grafana Install from [Official Site](https://grafana.com/docs/grafana/latest/installation/rpm/)
+## Step 2 : Grafana Install (from [Official Site](https://grafana.com/docs/grafana/latest/installation/rpm/))
  - Install Grafana, start service and enable auto-start on system restart
 ````bash
 yum install -y https://dl.grafana.com/oss/release/grafana-8.0.6-1.x86_64.rpm && systemctl start grafana-server && systemctl enable grafana-server
@@ -28,7 +27,7 @@ firewall-cmd --zone=public --add-port=3000/tcp --permanent && firewall-cmd --zon
 >*Note:* at this point you should be able to access Grafana via http://ip-address:3000/ \
 User : admin \
 Password : admin
-### Step 3 : Telegraf Install (Metrics Collector)
+## Step 3 : Telegraf Install (Metrics Collector)
  - On CentOS7 Linux
 ````bash
 yum install -y telegraf 
@@ -48,7 +47,7 @@ notepad.exe .\telegraf.conf
 .\telegraf.exe --config .\telegraf.conf --test
 start-service telegraf
 ````
-#### Step 4 : Configure InfluxDB
+### Step 4 : Configure InfluxDB
 ````bash
 influx
 CREATE USER "telegraf" WITH PASSWORD 'metricsmetricsmetricsmetrics' WITH ALL PRIVILEGES
