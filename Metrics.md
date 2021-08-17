@@ -35,3 +35,26 @@ yum install -y telegraf
 nano /etc/telegraf/telegraf.conf
 systemctl enable telegraf && systemctl start telegraf
 ````
+ - On Windows
+````powershell
+Set-ExecutionPolicy Bypass -Scope Process -Force; iwr https://community.chocolatey.org/install.ps1 -UseBasicParsing | iex
+choco install telegraf -y
+cd "C:\Program Files\telegraf"
+notepad.exe .\telegraf.conf
+	urls = ["http://10.0.0.108:8086"]
+	database = "telegraf"
+  	username = "telegraf"
+  	password = "metricsmetricsmetricsmetrics"
+.\telegraf.exe --config .\telegraf.conf --test
+start-service telegraf
+````
+#### Step 4 : Configure InfluxDB
+````bash
+influx
+CREATE USER "telegraf" WITH PASSWORD 'metricsmetricsmetricsmetrics' WITH ALL PRIVILEGES
+show users
+exit
+nano /etc/influxdb/influxdb.conf
+	auth-enabled = true
+systemctl restart influxdb
+````
