@@ -1,1 +1,1 @@
-* [Metrics](https://github.com/ArandaJ/linux/wiki/Metrics "Metrics Grafana, InfluxDB, Telegraf on CentOS7")
+* [Metrics](https://github.com/ArandaJ/linux/wiki/Metrics "Metrics (Grafana, InfluxDB, Telegraf on CentOS7)")
