@@ -1,1 +1,1 @@
-* Metrics
+* [Metrics](https://github.com/ArandaJ/linux/wiki/Metrics)
