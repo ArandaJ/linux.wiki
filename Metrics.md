@@ -1,4 +1,5 @@
 # Grafana, InfluxDB, Telegraf on CentOS7
+![](https://github.com/ArandaJ/linux/blob/main/images/metrics.png)
 ## Step 1 : Influxdb Install (from [Official Site](https://docs.influxdata.com/influxdb/v1.7/introduction/installation/?t=Red+Hat+%26amp%3B+CentOS))
  - Add official InfluxDB entry to CentOS Linux Repository
 ````bash
