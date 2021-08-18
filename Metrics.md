@@ -24,36 +24,81 @@ yum install -y https://dl.grafana.com/oss/release/grafana-8.0.6-1.x86_64.rpm && 
 ````bash
 firewall-cmd --zone=public --add-port=3000/tcp --permanent && firewall-cmd --zone=public --add-port=8086/tcp --permanent && firewall-cmd --reload
 ````
->*Note:* at this point you should be able to access Grafana via http://ip-address:3000/ \
+>**Note:**  At this point you should be able to access Grafana via http://ip-address:3000/ \
 User : admin \
 Password : admin
 ## Step 3 : Telegraf Install (Metrics Collector)
- - On CentOS7 Linux
+### On Linux (CentOS 7)
+ - Install Telegraf
 ````bash
-yum install -y telegraf 
+yum install -y telegraf
+````
+ - Configure Telegraf
+````bash
 nano /etc/telegraf/telegraf.conf
+````
+Edit below entries:
+> urls = ["http://ip-address:8086"] \
+> database = "telegraf" \
+> username = "telegraf" \
+> password = "metricsmetricsmetricsmetrics"
+ - Start service and enable auto-start on reboot
+````bash
 systemctl enable telegraf && systemctl start telegraf
 ````
- - On Windows
+### On Windows
+ - Install choco
 ````powershell
 Set-ExecutionPolicy Bypass -Scope Process -Force; iwr https://community.chocolatey.org/install.ps1 -UseBasicParsing | iex
+````
+ - Install Telegraf
+````powershell
 choco install telegraf -y
+````
+ - Configure Telegraf
+````bash
 cd "C:\Program Files\telegraf"
+````
+````bash
 notepad.exe .\telegraf.conf
-	urls = ["http://10.0.0.108:8086"]
-	database = "telegraf"
-  	username = "telegraf"
-  	password = "metricsmetricsmetricsmetrics"
+````
+Edit below entries:
+> urls = ["http://ip-address:8086"] \
+> database = "telegraf" \
+> username = "telegraf" \
+> password = "metricsmetricsmetricsmetrics"
+ - Test configuration
+````bash
 .\telegraf.exe --config .\telegraf.conf --test
+````
+ - Start Service
+````bash
 start-service telegraf
 ````
 ### Step 4 : Configure InfluxDB
+ - Enter InfluxDB console
 ````bash
 influx
+````
+ - Create a database user
+````bash
 CREATE USER "telegraf" WITH PASSWORD 'metricsmetricsmetricsmetrics' WITH ALL PRIVILEGES
+````
+ - Confirm user creation
+````bash
 show users
+````
+ - Exit InfluxDB Console
+````bash
 exit
+````
+ - Configure InfluxDB
+````bash
 nano /etc/influxdb/influxdb.conf
-	auth-enabled = true
+````
+Edit below entry:
+> auth-enabled = true
+ - Restart InfluxDB Service
+````bash
 systemctl restart influxdb
 ````
