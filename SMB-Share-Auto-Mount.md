@@ -1,3 +1,8 @@
+## For temporary mount
+```bash
+mount -t cifs -o username=root //10.0.0.2/media /media
+```
+## For permanent mount
  - Create directory to mount share to
 ````dash
 mkdir /media
